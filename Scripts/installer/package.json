@@ -1,0 +1,10 @@
+{
+  "name": "openrecorder-macos-installer",
+  "version": "1.0.0",
+  "private": true,
+  "os": ["darwin"],
+  "bin": {
+    "openrecorder-install": "./install.zsh"
+  },
+  "files": ["install.zsh", "OpenRecorder-1.0.0-macOS-*.dmg"]
+}
