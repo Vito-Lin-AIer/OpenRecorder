@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>录屏工坊</string>
+	<key>CFBundleExecutable</key>
+	<string>OpenRecorder</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.openrecorder.app</string>
+	<key>CFBundleName</key>
+	<string>录屏工坊</string>
+	<key>CFBundleIconFile</key>
+	<string>OpenRecorder.icns</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSCameraUsageDescription</key>
+	<string>OpenRecorder uses the camera when you choose camera overlay recording.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OpenRecorder uses the microphone when microphone capture is enabled.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>OpenRecorder needs Screen Recording permission to capture your display.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>
