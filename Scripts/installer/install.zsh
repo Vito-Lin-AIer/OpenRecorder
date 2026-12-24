@@ -6,7 +6,7 @@ fail() {
   exit 1
 }
 
-version=1.0.0
+version=1.0.1
 destination="$HOME/Applications"
 image=''
 while (( $# )); do
@@ -18,8 +18,8 @@ while (( $# )); do
       image=${2:?请提供 DMG 路径}
       shift 2 ;;
     -h|--help)
-      print 'openrecorder-install [--dmg 文件路径] [--dest 安装目录]'
-      print '默认安装到 ~/Applications。优先使用随附的 DMG，否则通过 GitHub CLI 下载。'
+      print 'openrecorder-mac [--dmg FILE] [--dest DIRECTORY]'
+      print 'Installs into ~/Applications. Uses the bundled DMG or downloads it from GitHub Releases.'
       exit 0 ;;
     *) fail "未知选项：$1" ;;
   esac
@@ -30,11 +30,11 @@ systemVersion=$(sw_vers -productVersion)
 (( ${systemVersion%%.*} >= 13 )) || fail '录屏工坊需要 macOS 13 或更高版本。'
 if [[ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null)" == 1 ]]; then
   cpu=arm64
-  expected=939a0a1816de4b93321bf28af51feea6b037beb5dc73a1e4933a095334fbe893
+  expected=127a045fd7a2e88c225cd26baf834e4c6188dfb07435f84e91c4fd4fbab0eea0
 else
   [[ "$(uname -m)" == x86_64 ]] || fail '此安装包仅适用于 Apple 芯片或 Intel Mac。'
   cpu=x86_64
-  expected=916e196c0c36ea207964f32b4d4facc154c10fa5b74eec3a3dd3c3f669365edd
+  expected=9a297611d2e25f3a94580c6d763d80000000a168b0f5b191db8b319d598673ce
 fi
 
 asset="OpenRecorder-$version-macOS-$cpu.dmg"
@@ -60,10 +60,11 @@ trap 'exit 1' INT TERM HUP
 if [[ -z "$image" ]]; then
   image="${0:A:h}/$asset"
   if [[ ! -f "$image" ]]; then
-    command -v gh >/dev/null || fail '请安装 GitHub CLI 或通过 --dmg 指定本地安装包。'
-    gh auth status --hostname github.com >/dev/null 2>&1 || fail '请先执行 gh auth login，或通过 --dmg 指定本地安装包。'
-    gh release download "v$version" --repo github.com/Vito-Lin-AIer/OpenRecorder --pattern "$asset" --dir "$work"
     image="$work/$asset"
+    if ! curl --proto '=https' --proto-redir '=https' -fsSL "https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v$version/$asset" -o "$image"; then
+      command -v gh >/dev/null || fail 'Download failed. Supply a local image with --dmg.'
+      gh release download "v$version" --repo github.com/Vito-Lin-AIer/OpenRecorder --pattern "$asset" --dir "$work" --clobber
+    fi
   fi
 fi
 [[ -f "$image" ]] || fail "找不到安装包：$image"

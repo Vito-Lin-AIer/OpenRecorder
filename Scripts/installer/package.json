@@ -1,10 +1,15 @@
 {
-  "name": "openrecorder-macos-installer",
-  "version": "1.0.0",
-  "private": true,
+  "name": "openrecorder-mac",
+  "version": "1.0.1",
+  "description": "Install OpenRecorder, a macOS screen recorder with acoustic echo cancellation for Apple silicon and Intel",
+  "repository": "github:Vito-Lin-AIer/OpenRecorder",
+  "homepage": "https://github.com/Vito-Lin-AIer/OpenRecorder#readme",
+  "bugs": "https://github.com/Vito-Lin-AIer/OpenRecorder/issues",
+  "license": "MIT",
   "os": ["darwin"],
   "bin": {
+    "openrecorder-mac": "./install.zsh",
     "openrecorder-install": "./install.zsh"
   },
-  "files": ["install.zsh", "OpenRecorder-1.0.0-macOS-*.dmg"]
+  "files": ["install.zsh", "OpenRecorder-1.0.1-macOS-arm64.dmg", "OpenRecorder-1.0.1-macOS-x86_64.dmg"]
 }
