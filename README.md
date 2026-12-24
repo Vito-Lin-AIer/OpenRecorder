@@ -1,8 +1,12 @@
-# OpenRecorder
+# 录屏工坊 · OpenRecorder
 
-OpenRecorder is an independent, clean-room macOS screen recorder. It is not a patch, crack, or redistribution of any proprietary recorder. The project uses public Apple frameworks and aims to provide comparable user-facing capabilities with all planned features available under an open-source license.
+**简体中文** · [English](./README.en.md)
 
-## 安装录屏工坊 v1.0.0
+录屏工坊是一款 macOS 录屏工具，可录制整个屏幕、选定区域或单个窗口。录制教程时，可以同时收录系统声音和麦克风讲解，开启回声消除（AEC），并在画面中叠加摄像头。录制文件默认保存在本机桌面。
+
+## 安装 v1.0.0
+
+支持 macOS 13 及以上版本，提供 Apple 芯片和 Intel 两种版本。应用采用本地签名，未经 Apple 公证，macOS 可能会阻止首次打开。
 
 ### 通过公开 npm 包安装（推荐）
 
@@ -12,42 +16,42 @@ OpenRecorder is an independent, clean-room macOS screen recorder. It is not a pa
 npx openrecorder-mac
 ```
 
-安装器自动选择 Apple 芯片或 Intel 版本，校验安装包和应用签名，安装到 `~/Applications/OpenRecorder.app`。需要 macOS 13 或更高版本。
-
-若要保留安装命令，先运行 `npm install -g openrecorder-mac`，再运行 `openrecorder-mac`。
+安装器会自动选择对应芯片的版本，核对磁盘镜像的 SHA-256 和应用签名，再将应用复制到 `~/Applications/OpenRecorder.app`。若要保留安装命令，先运行 `npm install -g openrecorder-mac`，再运行 `openrecorder-mac`。
 
 [npm 公开主页（可分享）](https://www.npmjs.com/package/openrecorder-mac) · [下载 npm 1.0.0 安装包](https://registry.npmjs.org/openrecorder-mac/-/openrecorder-mac-1.0.0.tgz)
 
-两个版本均为本地签名，未经 Apple 公证，macOS 可能会阻止首次打开。Intel 版已通过 Rosetta 启动测试，尚待 Intel 真机录制验证。
+### 通过 GitHub 安装（需仓库权限）
 
-### 通过 GitHub 下载 DMG
+以下四种方式需要本私有仓库的读取权限。选择其中一种即可。
 
-以下 DMG、GitHub CLI、离线附件和 Homebrew 方式需要本私有仓库的读取权限。
+#### DMG 安装包
 
-- [Apple 芯片 Mac 下载 DMG](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-arm64.dmg)
-- [Intel Mac 下载 DMG](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-x86_64.dmg)
+在苹果菜单的「关于本机」中查看芯片或处理器，下载对应的 DMG。双击打开后，将 OpenRecorder 拖到「应用程序」文件夹。
 
-### GitHub CLI 安装
+- [Apple 芯片 Mac（arm64）](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-arm64.dmg)
+- [Intel Mac（x86_64）](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-x86_64.dmg)
 
-首次使用 GitHub CLI 时，先运行 `gh auth login --hostname github.com` 并选择有仓库权限的账号。以下命令自动选择芯片版本，核对 DMG 的 SHA-256 和应用签名，安装到 `~/Applications`。
+#### GitHub CLI
+
+首次使用时，运行 `gh auth login --hostname github.com` 登录有仓库权限的账号。在空目录运行以下命令，脚本会自动选择版本、校验文件并安装到 `~/Applications`。
 
 ```zsh
 gh release download v1.0.0 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
 ```
 
-### 使用 GitHub 附件离线安装
+#### 使用 GitHub 附件离线安装
 
-浏览器登录 GitHub 后，[下载离线附件 openrecorder-macos-installer-1.0.0.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz)。在下载目录中打开终端，使用 npm 7 或更新版本运行下列命令。此附件的安装命令为 `openrecorder-install`。
+登录 GitHub 后下载 [openrecorder-macos-installer-1.0.0.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz)。在下载目录打开终端，使用 npm 7 或更新版本运行以下命令。
 
 ```zsh
 npx --offline --yes --package="$PWD/openrecorder-macos-installer-1.0.0.tgz" -- openrecorder-install
 ```
 
-需要保留安装命令时，可运行 `npm install -g ./openrecorder-macos-installer-1.0.0.tgz`，再执行 `openrecorder-install`。
+若要保留离线安装命令，先运行 `npm install -g ./openrecorder-macos-installer-1.0.0.tgz`，再执行 `openrecorder-install`。
 
-### Homebrew Cask
+#### Homebrew Cask
 
-使用 Homebrew 安装的 `gh` 登录 GitHub，并确保 Git 能读取本私有仓库。若 Git 尚未配置 GitHub 身份验证，可运行 `gh auth setup-git --hostname github.com`。此仓库同时提供 Homebrew Tap。
+使用 Homebrew 安装的 `gh` 登录 GitHub，并确保 Git 能读取此仓库。需要配置 Git 身份验证时，可运行 `gh auth setup-git --hostname github.com`。此仓库同时提供 Homebrew Tap。
 
 ```zsh
 brew tap vito-lin-aier/openrecorder https://github.com/Vito-Lin-AIer/OpenRecorder.git
@@ -57,36 +61,45 @@ brew install --cask vito-lin-aier/openrecorder/openrecorder
 
 旧版 Homebrew 若没有 `brew trust` 命令，可跳过第二行。Homebrew 默认安装到 `/Applications`。
 
-## Current slice
+## 开始录制
 
-- Swift 6 / macOS 13+
-- Full-screen, drag-selected region, and individual window recording through ScreenCaptureKit
-- Shared preview/recording geometry with aspect-preserving, encoder-aligned output sizes
-- Live display preview in the recorder workspace
-- Screen capture to H.264 `.mov`
-- Optional system audio capture to AAC
-- Default microphone capture with acoustic echo cancellation (AEC) on macOS 13+. Selecting a specific microphone or disabling AEC uses ScreenCaptureKit on macOS 15+.
-- Optional camera capture composited as a picture-in-picture overlay
-- Draggable picture-in-picture preview with circle, rounded rectangle, and pill shapes
-- Picture-in-picture size and position are preserved in the exported video through a frame compositor
-- Output folder picker, defaulting to the Desktop
-- Audio source modes: no audio, system playback, microphone, or both
-- System playback follows the current macOS output route, including headphones and external speakers
-- PNG screenshots of the selected display, region, or window (macOS 14+)
-- Countdown and pause/resume controls
-- Configurable global shortcuts with persistence and conflict messages
-- Fixed-size, high-contrast floating camera menu that remains usable at 5% camera size
-- GIF export from the latest recording
-- Basic trimming and multi-file joining
-- Persistent recent-recording history with Finder reveal
-- Scheduled recordings with automatic stop duration
-- Best-effort click and keystroke overlays while recording
-- Drawing/annotation canvas overlay while recording
-- 1080p 30/60 fps and 4K 30 fps presets
-- Cursor visibility toggle
-- Minimal SwiftUI recorder interface
+1. 打开录屏工坊，按系统提示授予屏幕录制权限。使用麦克风或摄像头时，再授予对应权限。
+2. 在「录制设置」选择屏幕和录制范围。区域录制时拖出矩形，松开鼠标确认，按 Esc 取消。窗口录制时按应用名称和窗口标题选择目标。打开或关闭窗口后可刷新列表。
+3. 选择清晰度、声音来源和保存位置。在实时预览中确认画面，按需开启摄像头画中画。
+4. 点击「开始录制」。录制期间可以暂停和继续，录制范围会锁定。点击「停止并保存」后，可在「最近录制」中选择「在访达中显示」。
 
-## Build
+### 声音与回声消除
+
+「声音来源」支持不录声音、系统声音、麦克风、系统声音 + 麦克风。系统声音跟随 macOS 当前输出设备，包括耳机和外接扬声器。
+
+使用扬声器外放并录制讲解时，选择「系统声音 + 麦克风」，将麦克风设为「系统默认」。**回声消除（AEC）默认开启**，可以减少麦克风重复录入的外放声。应用会记住开关状态。启用语音处理后，系统播放音量可能降低。
+
+仅录麦克风时也可使用 AEC。若要配合外接麦克风使用，请先在 macOS「系统设置 → 声音 → 输入」中选中该设备，应用内仍选「系统默认」。在应用内指定麦克风或关闭 AEC 需要 macOS 15 或更高版本。
+
+### 画面与导出
+
+- **画质与格式**　预览与录制使用相同的取景范围，输出保持宽高比并对齐编码尺寸。支持 720p、1080p、4K 和原始分辨率，其中 1080p 可选 30 或 60 fps，4K 为 30 fps。视频保存为 H.264 MOV，音频使用 AAC。
+- **摄像头画中画**　可选择圆形、圆角矩形或胶囊形。录制前调整大小和外观，录制中拖动浮窗标题栏即可移动位置。导出时保留大小和移动轨迹。画中画缩至 5% 时仍可使用固定大小的高对比度菜单。
+- **演示辅助**　可显示或隐藏鼠标指针，按需显示点击和按键提示。全屏和区域录制支持画板标注。点击和按键提示的捕获效果取决于系统权限及事件来源。
+- **定时与截图**　支持录制倒计时、预约开始和按时长自动停止。macOS 14 及以上版本可在录制空闲时将所选屏幕、区域或窗口保存为 PNG。
+- **视频工具**　可裁剪最近的录制、导出 GIF 或拼接多个视频。应用保存最近录制记录，便于在访达中定位文件。
+
+## 默认快捷键
+
+在录制工作区或应用设置中打开「快捷键设置」。应用会自动保存按键、修饰键和启用状态，并提示重复绑定或系统注册失败。
+
+| 操作 | 快捷键 |
+| --- | --- |
+| 开始或停止录制 | ⌘ ⇧ R |
+| 暂停或继续 | ⌘ ⇧ P |
+| 显示主窗口 | ⌘ ⇧ O |
+| 打开或关闭摄像头 | ⌘ ⇧ C |
+| 截屏 | ⌘ ⇧ S |
+| 显示或关闭画板 | ⌘ ⇧ D |
+
+## 从源码构建
+
+使用 Swift 6 和 macOS SDK，在项目根目录执行以下命令。
 
 ```bash
 swift build
@@ -94,24 +107,12 @@ swift test
 zsh Scripts/build-app.sh
 ```
 
-The executable needs Screen Recording permission when run. `Scripts/build-app.sh` creates a locally signed `.app` bundle; distribution signing and notarization are intentionally left to the maintainer.
+构建脚本生成本地签名的 `.build/OpenRecorder.app`，并安装到 `~/Applications/OpenRecorder.app`。发行签名和 Apple 公证由维护者另行处理。
 
-The project intentionally implements public, user-visible recording workflows rather than copying proprietary source, assets, VIP checks, or private services from another application.
+OpenRecorder 使用 SwiftUI、ScreenCaptureKit 等 Apple 公开框架独立实现。项目以开放源代码许可提供全部计划功能为目标。六类快捷键操作参考了原应用随附的中文 `HotkeySettingView` 本地化文本，默认按键组合由 OpenRecorder 自行设定。代码和资源均独立制作。
 
-## Recording controls
+## 验证记录
 
-Select Microphone or System + Microphone and leave the input on System Default to use AEC. The switch defaults to on and remembers your preference. For an external microphone, set it as the macOS default input first. Voice processing may lower system playback volume during capture.
-
-Choose Full Screen, Region, or Window in the recording settings. Region mode supports dragging a rectangle on the selected display (release to confirm; Escape cancels). Window mode lists application names and titles; refresh after opening or closing windows. Capture scope is locked during a recording.
-
-Open Shortcut Settings from the recording workspace or the app Settings menu. Defaults are Command-Shift-R (start/stop), P (pause/resume), O (show main window), C (camera), S (screenshot), and D (annotation). Modifier/key choices and enable switches are saved automatically. Duplicate bindings and system registration failures are shown inline. Camera appearance is locked while recording; its floating title bar remains draggable. Screenshots currently require the recorder to be idle. Annotation is available for display/region recording, not isolated-window recording.
-
-The six shortcut action categories were verified from the original application's shipped Chinese HotkeySettingView localization. The key combinations above are OpenRecorder defaults, not asserted to match proprietary defaults. No original application code or assets are used.
-
-## Verification (2026-11-09)
-
-- 16 automated tests pass, including capture-region clamping, output aspect/even dimensions, shortcut conflicts and serialization, and synthetic PiP video export.
-- UI-tested full-screen, region (320 x 240 points), and Xcode window recordings; outputs are H.264/AAC and decode successfully with original variable-frame-rate timestamps.
-- UI-tested start/stop and pause/resume shortcuts, camera toggle/main-window actions, shape menu, and menu accessibility at 5% camera size.
-- Global hotkeys register through Carbon without requesting Accessibility access. Background physical-key behavior is not established by the app-directed synthetic key events of this UI automation tool.
-- Remaining distribution limits: local ad-hoc signing, arm64 build, no notarization. Multi-monitor hot-plug and all external camera/audio hardware combinations are not covered by this local test.
+- 2026-12-23，19 项自动化测试通过，涵盖录制区域边界、输出比例与偶数尺寸、快捷键冲突与序列化、AEC 输入选择、音频时间戳及画中画导出。
+- 2026-11-09，完成全屏、320 × 240 点区域和 Xcode 窗口录制测试。H.264 和 AAC 可正常解码，保留可变帧率时间戳。还检查了录制与暂停快捷键、摄像头和主窗口操作、形状菜单及 5% 画中画下的菜单可用性。
+- 全局快捷键通过 Carbon 注册，无需辅助功能权限。已有模拟按键测试覆盖应用内操作，后台实体按键、多显示器热插拔及部分外接音视频设备组合仍待验证。Intel 版已通过 Rosetta 2 启动测试，尚待 Intel 真机录制验证。
