@@ -4,17 +4,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-swift build -c release
+swift build -c release --product OpenRecorder
+BIN="$(swift build -c release --show-bin-path)/OpenRecorder"
+[[ -x "$BIN" ]] || { echo "Missing executable: $BIN" >&2; exit 1; }
 
 APP="$ROOT/.build/OpenRecorder.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-BIN="$ROOT/.build/out/Products/Release/OpenRecorder"
-if [[ ! -x "$BIN" ]]; then
-  BIN="$ROOT/.build/arm64-apple-macosx/release/OpenRecorder"
-fi
 cp "$BIN" "$APP/Contents/MacOS/OpenRecorder"
+strip -S "$APP/Contents/MacOS/OpenRecorder"
 cp "$ROOT/AppResources/Info.plist" "$APP/Contents/Info.plist"
+cp "$ROOT/LICENSE" "$APP/Contents/Resources/LICENSE"
 cp "$ROOT/AppResources/Branding/OpenRecorder-AppIcon-1024.png" "$APP/Contents/Resources/"
 cp "$ROOT/AppResources/Branding/OpenRecorder-Logo.png" "$APP/Contents/Resources/"
 ICONSET="$ROOT/.build/OpenRecorder.iconset"
