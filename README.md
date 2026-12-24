@@ -4,12 +4,30 @@ OpenRecorder is an independent, clean-room macOS screen recorder. It is not a pa
 
 ## 安装录屏工坊 v1.0.0
 
-需要 macOS 13 或更高版本及本仓库的读取权限。选用下面一种方式即可。两个版本均为本地签名，未经 Apple 公证，macOS 可能会阻止首次打开。Intel 版已通过 Rosetta 启动测试，尚待 Intel 真机录制验证。
+### 通过公开 npm 包安装（推荐）
+
+在装有 Node.js 和 npm 的 Mac 上打开终端，运行以下命令。无需登录 GitHub 或 npm。
+
+```sh
+npx openrecorder-mac
+```
+
+安装器自动选择 Apple 芯片或 Intel 版本，校验安装包和应用签名，安装到 `~/Applications/OpenRecorder.app`。需要 macOS 13 或更高版本。
+
+若要保留安装命令，先运行 `npm install -g openrecorder-mac`，再运行 `openrecorder-mac`。
+
+[npm 公开主页（可分享）](https://www.npmjs.com/package/openrecorder-mac) · [下载 npm 1.0.0 安装包](https://registry.npmjs.org/openrecorder-mac/-/openrecorder-mac-1.0.0.tgz)
+
+两个版本均为本地签名，未经 Apple 公证，macOS 可能会阻止首次打开。Intel 版已通过 Rosetta 启动测试，尚待 Intel 真机录制验证。
+
+### 通过 GitHub 下载 DMG
+
+以下 DMG、GitHub CLI、离线附件和 Homebrew 方式需要本私有仓库的读取权限。
 
 - [Apple 芯片 Mac 下载 DMG](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-arm64.dmg)
 - [Intel Mac 下载 DMG](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-x86_64.dmg)
 
-### 终端安装
+### GitHub CLI 安装
 
 首次使用 GitHub CLI 时，先运行 `gh auth login --hostname github.com` 并选择有仓库权限的账号。以下命令自动选择芯片版本，核对 DMG 的 SHA-256 和应用签名，安装到 `~/Applications`。
 
@@ -17,9 +35,9 @@ OpenRecorder is an independent, clean-room macOS screen recorder. It is not a pa
 gh release download v1.0.0 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
 ```
 
-### npm / npx
+### 使用 GitHub 附件离线安装
 
-浏览器登录 GitHub 后，[下载包含两种芯片版本的 npm 包](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz)。在下载目录中打开终端，使用 npm 7 或更新版本运行下列命令。此方式可离线安装，无需登录 npm 或 GitHub CLI。
+浏览器登录 GitHub 后，[下载离线附件 openrecorder-macos-installer-1.0.0.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz)。在下载目录中打开终端，使用 npm 7 或更新版本运行下列命令。此附件的安装命令为 `openrecorder-install`。
 
 ```zsh
 npx --offline --yes --package="$PWD/openrecorder-macos-installer-1.0.0.tgz" -- openrecorder-install
