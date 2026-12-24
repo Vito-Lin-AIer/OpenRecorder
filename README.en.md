@@ -1,10 +1,10 @@
 # OpenRecorder
 
-[简体中文](./README.md) · **English**
+**English** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
-OpenRecorder records a full display, a selected region, or a single window on macOS. For tutorials, you can capture system audio and narration together, reduce speaker echo with acoustic echo cancellation (AEC), and add a picture-in-picture camera overlay. Recordings go to your Desktop by default.
+OpenRecorder is an MIT-licensed macOS screen recorder. Capture a full display, a selected region, or a single window. For tutorials, you can capture system audio and narration together, reduce speaker echo with acoustic echo cancellation (AEC), and add a picture-in-picture camera overlay. Recordings go to your Desktop by default.
 
-## Install v1.0.0
+## Installation
 
 OpenRecorder supports Apple silicon and Intel Macs running macOS 13 or later. Both builds use local ad-hoc signatures and have yet to be notarized by Apple. macOS may block the first launch.
 
@@ -18,40 +18,40 @@ npx openrecorder-mac
 
 The installer selects the build for your Mac, verifies the disk image’s SHA-256 checksum and the app signature, then copies the app to `~/Applications/OpenRecorder.app`. To keep the installer command on your Mac, run `npm install -g openrecorder-mac` followed by `openrecorder-mac`.
 
-[Public npm page](https://www.npmjs.com/package/openrecorder-mac) · [Download the npm 1.0.0 package](https://registry.npmjs.org/openrecorder-mac/-/openrecorder-mac-1.0.0.tgz)
+[Public npm page](https://www.npmjs.com/package/openrecorder-mac)
 
-### Install from GitHub (repository access required)
+### Install from GitHub
 
-The four options below require read access to this private repository. Choose one.
+Choose a DMG, GitHub CLI, offline installer, or Homebrew. If prompted, sign in to GitHub.
 
 #### DMG installers
 
 Check the chip or processor under Apple menu → About This Mac. Open the matching DMG and drag OpenRecorder into Applications.
 
-- [Apple silicon Mac (arm64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-arm64.dmg)
-- [Intel Mac (x86_64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-x86_64.dmg)
+- [Apple silicon Mac (arm64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/OpenRecorder-1.0.1-macOS-arm64.dmg)
+- [Intel Mac (x86_64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/OpenRecorder-1.0.1-macOS-x86_64.dmg)
 
 #### GitHub CLI
 
 Run `gh auth login --hostname github.com` to sign in with an account that has repository access. Run the following command in an empty directory. The script selects the build, verifies the files, and installs the app in `~/Applications`.
 
 ```zsh
-gh release download v1.0.0 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
+gh release download v1.0.1 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
 ```
 
 #### Offline installation from a GitHub release asset
 
-Sign in to GitHub and download [openrecorder-macos-installer-1.0.0.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz). Open Terminal in the download directory and run the following command with npm 7 or later.
+Download [openrecorder-mac-1.0.1.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/openrecorder-mac-1.0.1.tgz). Open Terminal in the download directory and run the following command with npm 7 or later.
 
 ```zsh
-npx --offline --yes --package="$PWD/openrecorder-macos-installer-1.0.0.tgz" -- openrecorder-install
+npx --offline --yes --package="$PWD/openrecorder-mac-1.0.1.tgz" -- openrecorder-mac
 ```
 
-To keep the offline installer command, run `npm install -g ./openrecorder-macos-installer-1.0.0.tgz` followed by `openrecorder-install`.
+To keep the offline installer command, run `npm install -g ./openrecorder-mac-1.0.1.tgz` followed by `openrecorder-mac`.
 
 #### Homebrew Cask
 
-Sign in to GitHub using Homebrew’s `gh` and make sure Git can read this repository. To configure Git authentication, run `gh auth setup-git --hostname github.com`. This repository also serves as a Homebrew tap.
+This repository also serves as a Homebrew tap. Homebrew selects the DMG for your Mac.
 
 ```zsh
 brew tap vito-lin-aier/openrecorder https://github.com/Vito-Lin-AIer/OpenRecorder.git
@@ -109,10 +109,20 @@ zsh Scripts/build-app.sh
 
 The build script creates a locally signed `.build/OpenRecorder.app` and installs it at `~/Applications/OpenRecorder.app`. The maintainer handles distribution signing and Apple notarization separately.
 
-OpenRecorder is an independent, clean-room implementation using public Apple frameworks including SwiftUI and ScreenCaptureKit. The project aims to make all planned features available under an open-source license. The original application’s shipped Chinese `HotkeySettingView` localization informed the six shortcut action categories. OpenRecorder defines its own key combinations and uses independently developed code and assets.
+OpenRecorder is an independent, clean-room implementation using public Apple frameworks including SwiftUI and ScreenCaptureKit. The original application’s shipped Chinese `HotkeySettingView` localization informed the six shortcut action categories. OpenRecorder defines its own key combinations and uses independently developed code and assets.
 
 ## Verification
 
-- On December 23, 2026, all 19 automated tests passed. Coverage included capture-region bounds, aspect ratio and even output dimensions, shortcut conflicts and serialization, AEC input selection, audio timestamps, and picture-in-picture export.
+- On December 24, 2026, all 19 automated tests passed. Coverage included capture-region bounds, aspect ratio and even output dimensions, shortcut conflicts and serialization, AEC input selection, audio timestamps, and picture-in-picture export.
 - On November 9, 2026, UI tests covered full-screen, 320 × 240 point region, and Xcode window recordings. H.264 video and AAC audio decoded successfully with variable-frame-rate timing preserved. Tests also covered recording and pause shortcuts, camera and main-window actions, shape selection, and menu usability at 5% overlay size.
 - Global shortcuts register through Carbon without requiring Accessibility access. Simulated key events covered in-app actions. Physical key events in the background, multi-monitor hot-plugging, and some external audio and camera combinations still need testing. The Intel build launched under Rosetta 2. Recording on Intel hardware remains unverified.
+
+## Contributing
+
+To help test OpenRecorder, try a short recording on an Intel Mac, switch audio devices during capture, or compare echo cancellation with speakers and headphones. Include your macOS version, hardware, steps, and what you heard or saw. Reports in English, Simplified Chinese, and Traditional Chinese are welcome.
+
+[Report a bug or suggest a feature](https://github.com/Vito-Lin-AIer/OpenRecorder/issues/new/choose) · [Contribution guide](./CONTRIBUTING.md)
+
+## License
+
+[MIT License](./LICENSE) · Copyright © 2026 Vito-Lin-AIer and OpenRecorder contributors.

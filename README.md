@@ -1,57 +1,57 @@
-# 录屏工坊 · OpenRecorder
+# OpenRecorder
 
-**简体中文** · [English](./README.en.md)
+**English** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md)
 
-录屏工坊是一款 macOS 录屏工具，可录制整个屏幕、选定区域或单个窗口。录制教程时，可以同时收录系统声音和麦克风讲解，开启回声消除（AEC），并在画面中叠加摄像头。录制文件默认保存在本机桌面。
+OpenRecorder is an MIT-licensed macOS screen recorder. Capture a full display, a selected region, or a single window. For tutorials, you can capture system audio and narration together, reduce speaker echo with acoustic echo cancellation (AEC), and add a picture-in-picture camera overlay. Recordings go to your Desktop by default.
 
-## 安装 v1.0.0
+## Installation
 
-支持 macOS 13 及以上版本，提供 Apple 芯片和 Intel 两种版本。应用采用本地签名，未经 Apple 公证，macOS 可能会阻止首次打开。
+OpenRecorder supports Apple silicon and Intel Macs running macOS 13 or later. Both builds use local ad-hoc signatures and have yet to be notarized by Apple. macOS may block the first launch.
 
-### 通过公开 npm 包安装（推荐）
+### Install from the public npm registry (recommended)
 
-在装有 Node.js 和 npm 的 Mac 上打开终端，运行以下命令。无需登录 GitHub 或 npm。
+On a Mac with Node.js and npm installed, open Terminal and run the following command. You can use it without a GitHub or npm account.
 
 ```sh
 npx openrecorder-mac
 ```
 
-安装器会自动选择对应芯片的版本，核对磁盘镜像的 SHA-256 和应用签名，再将应用复制到 `~/Applications/OpenRecorder.app`。若要保留安装命令，先运行 `npm install -g openrecorder-mac`，再运行 `openrecorder-mac`。
+The installer selects the build for your Mac, verifies the disk image’s SHA-256 checksum and the app signature, then copies the app to `~/Applications/OpenRecorder.app`. To keep the installer command on your Mac, run `npm install -g openrecorder-mac` followed by `openrecorder-mac`.
 
-[npm 公开主页（可分享）](https://www.npmjs.com/package/openrecorder-mac) · [下载 npm 1.0.0 安装包](https://registry.npmjs.org/openrecorder-mac/-/openrecorder-mac-1.0.0.tgz)
+[Public npm page](https://www.npmjs.com/package/openrecorder-mac)
 
-### 通过 GitHub 安装（需仓库权限）
+### Install from GitHub
 
-以下四种方式需要本私有仓库的读取权限。选择其中一种即可。
+Choose a DMG, GitHub CLI, offline installer, or Homebrew. If prompted, sign in to GitHub.
 
-#### DMG 安装包
+#### DMG installers
 
-在苹果菜单的「关于本机」中查看芯片或处理器，下载对应的 DMG。双击打开后，将 OpenRecorder 拖到「应用程序」文件夹。
+Check the chip or processor under Apple menu → About This Mac. Open the matching DMG and drag OpenRecorder into Applications.
 
-- [Apple 芯片 Mac（arm64）](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-arm64.dmg)
-- [Intel Mac（x86_64）](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/OpenRecorder-1.0.0-macOS-x86_64.dmg)
+- [Apple silicon Mac (arm64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/OpenRecorder-1.0.1-macOS-arm64.dmg)
+- [Intel Mac (x86_64)](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/OpenRecorder-1.0.1-macOS-x86_64.dmg)
 
 #### GitHub CLI
 
-首次使用时，运行 `gh auth login --hostname github.com` 登录有仓库权限的账号。在空目录运行以下命令，脚本会自动选择版本、校验文件并安装到 `~/Applications`。
+Run `gh auth login --hostname github.com` to sign in with an account that has repository access. Run the following command in an empty directory. The script selects the build, verifies the files, and installs the app in `~/Applications`.
 
 ```zsh
-gh release download v1.0.0 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
+gh release download v1.0.1 -R Vito-Lin-AIer/OpenRecorder -p install.zsh && zsh -f ./install.zsh
 ```
 
-#### 使用 GitHub 附件离线安装
+#### Offline installation from a GitHub release asset
 
-登录 GitHub 后下载 [openrecorder-macos-installer-1.0.0.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.0/openrecorder-macos-installer-1.0.0.tgz)。在下载目录打开终端，使用 npm 7 或更新版本运行以下命令。
+Download [openrecorder-mac-1.0.1.tgz](https://github.com/Vito-Lin-AIer/OpenRecorder/releases/download/v1.0.1/openrecorder-mac-1.0.1.tgz). Open Terminal in the download directory and run the following command with npm 7 or later.
 
 ```zsh
-npx --offline --yes --package="$PWD/openrecorder-macos-installer-1.0.0.tgz" -- openrecorder-install
+npx --offline --yes --package="$PWD/openrecorder-mac-1.0.1.tgz" -- openrecorder-mac
 ```
 
-若要保留离线安装命令，先运行 `npm install -g ./openrecorder-macos-installer-1.0.0.tgz`，再执行 `openrecorder-install`。
+To keep the offline installer command, run `npm install -g ./openrecorder-mac-1.0.1.tgz` followed by `openrecorder-mac`.
 
 #### Homebrew Cask
 
-使用 Homebrew 安装的 `gh` 登录 GitHub，并确保 Git 能读取此仓库。需要配置 Git 身份验证时，可运行 `gh auth setup-git --hostname github.com`。此仓库同时提供 Homebrew Tap。
+This repository also serves as a Homebrew tap. Homebrew selects the DMG for your Mac.
 
 ```zsh
 brew tap vito-lin-aier/openrecorder https://github.com/Vito-Lin-AIer/OpenRecorder.git
@@ -59,47 +59,47 @@ brew trust --cask vito-lin-aier/openrecorder/openrecorder
 brew install --cask vito-lin-aier/openrecorder/openrecorder
 ```
 
-旧版 Homebrew 若没有 `brew trust` 命令，可跳过第二行。Homebrew 默认安装到 `/Applications`。
+Skip the second line on older Homebrew versions that lack `brew trust`. Homebrew installs the app in `/Applications` by default.
 
-## 开始录制
+## Record your screen
 
-1. 打开录屏工坊，按系统提示授予屏幕录制权限。使用麦克风或摄像头时，再授予对应权限。
-2. 在「录制设置」选择屏幕和录制范围。区域录制时拖出矩形，松开鼠标确认，按 Esc 取消。窗口录制时按应用名称和窗口标题选择目标。打开或关闭窗口后可刷新列表。
-3. 选择清晰度、声音来源和保存位置。在实时预览中确认画面，按需开启摄像头画中画。
-4. 点击「开始录制」。录制期间可以暂停和继续，录制范围会锁定。点击「停止并保存」后，可在「最近录制」中选择「在访达中显示」。
+1. Open OpenRecorder and grant Screen Recording permission when macOS asks. Grant microphone or camera access when using those features.
+2. In Recording Settings (录制设置), select a display and choose Full Screen, Region, or Window. For a region, drag a rectangle and release to confirm, or press Esc to cancel. For a window, choose the app name and window title. Refresh the list after opening or closing windows.
+3. Set the video quality, audio source, and output folder. Check the live preview and enable the camera overlay if needed.
+4. Click Start Recording (开始录制). You can pause and resume while the capture area stays locked. Click Stop and Save (停止并保存), then choose Show in Finder (在访达中显示) under Recent Recordings (最近录制).
 
-### 声音与回声消除
+### Audio and acoustic echo cancellation
 
-「声音来源」支持不录声音、系统声音、麦克风、系统声音 + 麦克风。系统声音跟随 macOS 当前输出设备，包括耳机和外接扬声器。
+Audio Source (声音来源) offers four modes — silent, system audio, microphone, or both. System audio follows the current macOS output, including headphones and external speakers.
 
-使用扬声器外放并录制讲解时，选择「系统声音 + 麦克风」，将麦克风设为「系统默认」。**回声消除（AEC）默认开启**，可以减少麦克风重复录入的外放声。应用会记住开关状态。启用语音处理后，系统播放音量可能降低。
+When narrating over speaker playback, select System Audio + Microphone (系统声音 + 麦克风) and leave the microphone on System Default (系统默认). **Acoustic echo cancellation (AEC) is on by default.** It reduces the speaker audio picked up by the microphone. OpenRecorder remembers your preference. Voice processing may lower system playback volume during recording.
 
-仅录麦克风时也可使用 AEC。若要配合外接麦克风使用，请先在 macOS「系统设置 → 声音 → 输入」中选中该设备，应用内仍选「系统默认」。在应用内指定麦克风或关闭 AEC 需要 macOS 15 或更高版本。
+AEC also works in microphone-only mode. To use an external microphone with AEC, select it under macOS System Settings → Sound → Input and keep System Default selected in OpenRecorder. Choosing a specific microphone in the app or disabling AEC requires macOS 15 or later.
 
-### 画面与导出
+### Capture and export
 
-- **画质与格式**　预览与录制使用相同的取景范围，输出保持宽高比并对齐编码尺寸。支持 720p、1080p、4K 和原始分辨率，其中 1080p 可选 30 或 60 fps，4K 为 30 fps。视频保存为 H.264 MOV，音频使用 AAC。
-- **摄像头画中画**　可选择圆形、圆角矩形或胶囊形。录制前调整大小和外观，录制中拖动浮窗标题栏即可移动位置。导出时保留大小和移动轨迹。画中画缩至 5% 时仍可使用固定大小的高对比度菜单。
-- **演示辅助**　可显示或隐藏鼠标指针，按需显示点击和按键提示。全屏和区域录制支持画板标注。点击和按键提示的捕获效果取决于系统权限及事件来源。
-- **定时与截图**　支持录制倒计时、预约开始和按时长自动停止。macOS 14 及以上版本可在录制空闲时将所选屏幕、区域或窗口保存为 PNG。
-- **视频工具**　可裁剪最近的录制、导出 GIF 或拼接多个视频。应用保存最近录制记录，便于在访达中定位文件。
+- **Video and audio.** The live preview and recording share the same framing. Output preserves the aspect ratio and uses encoder-aligned dimensions. Choose 720p, 1080p, 4K, or the display’s native resolution. The 1080p presets offer 30 or 60 fps and the 4K preset uses 30 fps. Recordings use H.264 video and AAC audio in a MOV file.
+- **Picture in picture.** Choose a circle, rounded rectangle, or pill. Set the size and appearance before recording, then drag the floating title bar to move the camera. The export preserves the overlay’s size and movement. The high-contrast camera menu stays at a fixed size even with the overlay at 5%.
+- **Presentation tools.** Show or hide the pointer and optionally highlight clicks and keystrokes. The annotation canvas works in full-screen and region modes. Click and keystroke capture depends on system permissions and the event source.
+- **Scheduling and screenshots.** Use a countdown, schedule a start time, or set a duration for automatic stopping. On macOS 14 or later, save a PNG of the selected display, region, or window while the recorder is idle.
+- **Video tools.** Trim the latest recording, export it as a GIF, or join multiple videos. Recent Recordings keeps a history with shortcuts to reveal files in Finder.
 
-## 默认快捷键
+## Default shortcuts
 
-在录制工作区或应用设置中打开「快捷键设置」。应用会自动保存按键、修饰键和启用状态，并提示重复绑定或系统注册失败。
+Open Shortcut Settings (快捷键设置) in the recording workspace or the app’s Settings menu. OpenRecorder saves keys, modifiers, and enabled states automatically and flags duplicate bindings and system registration failures.
 
-| 操作 | 快捷键 |
+| Action | Shortcut |
 | --- | --- |
-| 开始或停止录制 | ⌘ ⇧ R |
-| 暂停或继续 | ⌘ ⇧ P |
-| 显示主窗口 | ⌘ ⇧ O |
-| 打开或关闭摄像头 | ⌘ ⇧ C |
-| 截屏 | ⌘ ⇧ S |
-| 显示或关闭画板 | ⌘ ⇧ D |
+| Start or stop recording | ⌘ ⇧ R |
+| Pause or resume | ⌘ ⇧ P |
+| Show the main window | ⌘ ⇧ O |
+| Toggle the camera | ⌘ ⇧ C |
+| Take a screenshot | ⌘ ⇧ S |
+| Show or hide the annotation canvas | ⌘ ⇧ D |
 
-## 从源码构建
+## Build from source
 
-使用 Swift 6 和 macOS SDK，在项目根目录执行以下命令。
+With Swift 6 and the macOS SDK installed, run these commands from the project root.
 
 ```bash
 swift build
@@ -107,12 +107,22 @@ swift test
 zsh Scripts/build-app.sh
 ```
 
-构建脚本生成本地签名的 `.build/OpenRecorder.app`，并安装到 `~/Applications/OpenRecorder.app`。发行签名和 Apple 公证由维护者另行处理。
+The build script creates a locally signed `.build/OpenRecorder.app` and installs it at `~/Applications/OpenRecorder.app`. The maintainer handles distribution signing and Apple notarization separately.
 
-OpenRecorder 使用 SwiftUI、ScreenCaptureKit 等 Apple 公开框架独立实现。项目以开放源代码许可提供全部计划功能为目标。六类快捷键操作参考了原应用随附的中文 `HotkeySettingView` 本地化文本，默认按键组合由 OpenRecorder 自行设定。代码和资源均独立制作。
+OpenRecorder is an independent, clean-room implementation using public Apple frameworks including SwiftUI and ScreenCaptureKit. The original application’s shipped Chinese `HotkeySettingView` localization informed the six shortcut action categories. OpenRecorder defines its own key combinations and uses independently developed code and assets.
 
-## 验证记录
+## Verification
 
-- 2026-12-23，19 项自动化测试通过，涵盖录制区域边界、输出比例与偶数尺寸、快捷键冲突与序列化、AEC 输入选择、音频时间戳及画中画导出。
-- 2026-11-09，完成全屏、320 × 240 点区域和 Xcode 窗口录制测试。H.264 和 AAC 可正常解码，保留可变帧率时间戳。还检查了录制与暂停快捷键、摄像头和主窗口操作、形状菜单及 5% 画中画下的菜单可用性。
-- 全局快捷键通过 Carbon 注册，无需辅助功能权限。已有模拟按键测试覆盖应用内操作，后台实体按键、多显示器热插拔及部分外接音视频设备组合仍待验证。Intel 版已通过 Rosetta 2 启动测试，尚待 Intel 真机录制验证。
+- On December 24, 2026, all 19 automated tests passed. Coverage included capture-region bounds, aspect ratio and even output dimensions, shortcut conflicts and serialization, AEC input selection, audio timestamps, and picture-in-picture export.
+- On November 9, 2026, UI tests covered full-screen, 320 × 240 point region, and Xcode window recordings. H.264 video and AAC audio decoded successfully with variable-frame-rate timing preserved. Tests also covered recording and pause shortcuts, camera and main-window actions, shape selection, and menu usability at 5% overlay size.
+- Global shortcuts register through Carbon without requiring Accessibility access. Simulated key events covered in-app actions. Physical key events in the background, multi-monitor hot-plugging, and some external audio and camera combinations still need testing. The Intel build launched under Rosetta 2. Recording on Intel hardware remains unverified.
+
+## Contributing
+
+To help test OpenRecorder, try a short recording on an Intel Mac, switch audio devices during capture, or compare echo cancellation with speakers and headphones. Include your macOS version, hardware, steps, and what you heard or saw. Reports in English, Simplified Chinese, and Traditional Chinese are welcome.
+
+[Report a bug or suggest a feature](https://github.com/Vito-Lin-AIer/OpenRecorder/issues/new/choose) · [Contribution guide](./CONTRIBUTING.md)
+
+## License
+
+[MIT License](./LICENSE) · Copyright © 2026 Vito-Lin-AIer and OpenRecorder contributors.
